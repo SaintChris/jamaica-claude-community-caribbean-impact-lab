@@ -6,6 +6,8 @@ Our team's project from the Claude Community Caribbean Impact Lab, a one-day civ
 
 **Status:** building starts at 10:15 AM. The sections below get filled in during the day.
 
+Background research on the problems Jamaican NGOs share, and the build ideas it led to, is in [docs/research](docs/research/README.md).
+
 ## The problem
 
 _Who the partner is, who will use this, and what's hard for them today. Fill in after the partner briefing._
