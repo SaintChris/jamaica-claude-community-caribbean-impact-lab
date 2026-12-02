@@ -8,6 +8,8 @@ Our team's project from the Claude Community Caribbean Impact Lab, a one-day civ
 
 Background research on the problems Jamaican NGOs share, and the build ideas it led to, is in [docs/research](docs/research/README.md).
 
+The build spec for our DBJ guarantee triage tool is in [docs/spec](docs/spec/README.md).
+
 ## The problem
 
 _Who the partner is, who will use this, and what's hard for them today. Fill in after the partner briefing._
