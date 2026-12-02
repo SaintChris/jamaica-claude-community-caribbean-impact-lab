@@ -8,6 +8,8 @@ Guarantee triage sorts guaranteed-loan files for DBJ credit risk after Hurricane
 
 **Status:** in progress. Hard stop at 4:30 PM on December 2, then a 2-minute demo.
 
+The build spec for our DBJ guarantee triage tool is in [docs/spec](docs/spec/README.md).
+
 ## The problem
 
 Take a baker in St. Elizabeth who lost her roof and her biggest oven to Hurricane Melissa. DBJ's M5 Business Recovery Programme was built for businesses like hers, but:
