@@ -25,7 +25,7 @@ _The one thing it must do by 2:00 PM, then anything extra we got working._
 ## Run it
 
 ```sh
-git clone https://github.com/SaintChris/jamaica-claude-community-caribbean-impact-lab.git
+git clone https://github.com/caribbean-impact-lab-dbj/jamaica-claude-community-caribbean-impact-lab.git
 cd jamaica-claude-community-caribbean-impact-lab
 cp .env.example .env   # add your API key; .env is never committed
 ```
