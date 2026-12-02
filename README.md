@@ -58,7 +58,7 @@ A few rules hold throughout:
 - Scoring rules live in a settings file, so DBJ can change them without a rebuild.
 - Only made-up data goes in this repo.
 
-The full build spec, with open decisions, is in [PR #8](https://github.com/caribbean-impact-lab-dbj/jamaica-claude-community-caribbean-impact-lab/pull/8). Background research on problems Jamaican NGOs share is in [docs/research](docs/research/README.md).
+The full build spec, with open decisions, is in [PR #8](https://github.com/caribbean-impact-lab-dbj/jamaica-claude-community-caribbean-impact-lab/pull/8).
 
 ## Team
 
