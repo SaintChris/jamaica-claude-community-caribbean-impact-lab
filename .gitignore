@@ -5,6 +5,11 @@
 *.pem
 *.key
 
+# Rust (Cargo.lock stays committed so builds are repeatable)
+target/
+**/*.rs.bk
+*.pdb
+
 # Node
 node_modules/
 dist/
