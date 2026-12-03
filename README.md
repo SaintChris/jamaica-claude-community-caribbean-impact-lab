@@ -1,14 +1,14 @@
 <img src="assets/icon.svg" width="64" height="64" alt="">
 
-# DBJ Guarantee Triage
+# Resilience Path
 
-Built at the Claude Community Caribbean Impact Lab, a one-day civic hackathon at Princess Grand Jamaica, Hanover, on December 2, 2026. The partner is the Development Bank of Jamaica (DBJ), and the code is donated to them.
+DBJ guarantee triage, built by ABT (Across Borders Team) at the Claude Community Caribbean Impact Lab. The lab was a one-day civic hackathon at Princess Grand Jamaica, Hanover, on December 2, 2026. The partner is the Development Bank of Jamaica (DBJ), and the code is donated to them.
 
-Guarantee triage sorts guaranteed-loan files for DBJ credit risk after Hurricane Melissa. It scores how resilient a business is, not just how exposed it is, and it comes with a plain-language guide for the borrower and an outcomes feed for funders.
+Resilience Path sorts guaranteed-loan files for DBJ credit risk after Hurricane Melissa. It scores how resilient a business is, not just how exposed it is. A "no" becomes "not yet, here is what would change it", and support continues after the money lands.
 
-**Status:** in progress. Hard stop at 4:30 PM on December 2, then a 2-minute demo.
+**Status:** the prototype was built and demoed on December 2, 2026. The production build has not started. This repo is set up for it, and the prototype's code is not in it yet.
 
-The build spec for our DBJ guarantee triage tool is in [docs/spec](docs/spec/README.md).
+**Try the demo:** [resilience-path-dbj.netlify.app](https://resilience-path-dbj.netlify.app). It loads three made-up businesses, and your changes stay in your own browser. Claude's document reading, letters and coaching plans run only in the team's copy, so in the public demo you enter figures by hand.
 
 ## The problem
 
@@ -29,14 +29,16 @@ One record follows the application through six stages, so nothing gets retyped:
 
 **Financing finder → Document intake → Application tracker → Guarantee triage → Support → Impact reporter**
 
-| Stage | Used by | What it does | Today's build |
+| Stage | Used by | What it does | In the prototype |
 |---|---|---|---|
-| Financing finder | Borrower | A few plain questions, matched to grants, loans and guarantees, and to a partner lender | Short form |
-| Document intake | Borrower, bank officer | Photos and PDFs become structured fields; missing documents are flagged | Upload, Claude extracts fields |
-| Application tracker | Bank officer, DBJ analyst | One live status as the file moves between the bank and DBJ | Status field and history |
-| **Guarantee triage** | Bank officer (new loans), DBJ analyst (claims) | Runs five assessments and sorts the file into low, medium or high risk, with reasons | **The deep build** |
-| Support | Borrower | Explains the outcome and conditions; refers a "no" to a grant or technical assistance | |
-| Impact reporter | Funders | Businesses reopened, jobs kept, rebuilt to code | One summary panel |
+| Financing finder | Borrower, helper | A few plain questions, matched to grants, loans and guarantees, and to a partner lender | Apply screen |
+| Document intake | Borrower, bank officer | Photos and PDFs become structured fields; missing documents are flagged | Upload, Claude extracts fields (team copy) |
+| Application tracker | Bank officer, DBJ analyst | One live status as the file moves between the bank and DBJ | Status and history on the file |
+| **Guarantee triage** | Bank officer (new loans), DBJ analyst (claims) | Checks eligibility, scores five measures, and sorts the file into a risk tier, with reasons | **Queue, and the file with its what-if switches** |
+| Support | Borrower, coach | Explains the outcome and conditions; refers a "no" to a grant or technical assistance | Outcome screen, letter and coaching plan (team copy) |
+| Impact reporter | Funders | Businesses reopened, jobs kept, rebuilt to code | Funder screen |
+
+The prototype has five roles (borrower, helper, bank officer, DBJ analyst, coach) and five screens (Apply, Queue, File and what-if, Outcome, Funder).
 
 ### Five assessments behind every decision
 
@@ -46,21 +48,67 @@ One record follows the application through six stages, so nothing gets retyped:
 | 2 | Post-impact assessment | How badly the area was hit and how risky it is to rebuild there | ODPEM, NEPA, municipal corporations |
 | 3 | Access to financial information | What the business can show: books and photos | The applicant, at intake |
 | 4 | Micro impact | How badly this business was hit | The applicant's damage evidence, checked against step 2 |
-| 5 | Business viability | Can it repay and rebuild responsibly | Applicant records, credit report (mocked for the demo) |
+| 5 | Business viability | Can it repay and rebuild responsibly | Applicant records, credit report (made up for the demo) |
 
-Assessments 1 and 2 are set once per area. For the demo they are a preset table for St. Elizabeth and Hanover. Assessments 3 to 5 run live for each sample file.
+Assessments 1 and 2 are set once per area. Assessments 3 to 5 run for each file.
 
 A few rules hold throughout:
 
 - The system never declines anyone on its own. A person reviews every high-risk file, and overrides are logged.
 - Every score shows its reasons.
 - Losing paperwork in a storm never disqualifies anyone. Photos count as evidence.
-- Scoring rules live in a settings file, so DBJ can change them without a rebuild.
+- Scoring rules live in settings, so DBJ can change them without a rebuild.
 - Only made-up data goes in this repo.
 
-The full build spec, with open decisions, is in [PR #8](https://github.com/caribbean-impact-lab-dbj/jamaica-claude-community-caribbean-impact-lab/pull/8).
+## What is in this repo
+
+| Path | What it holds | State |
+|---|---|---|
+| [docs/spec](docs/spec/README.md) | The build spec written on the day from the team roadmap, with open decisions | Written; older than the PRD in places |
+| [docs](docs/README.md) | Where the PRD, technical spec and requirements matrix go | Waiting for exports from the team's pages |
+| [design](design/README.md) | Design tokens and brand assets for Resilience Path | Empty |
+| [prototype](prototype/README.md) | The single-page prototype shown in the demo | Empty |
+| [supabase](supabase/README.md) | Database schema and access rules | Empty |
+| [CLAUDE.md](CLAUDE.md) | The project brief Claude Code reads before it writes code | Written |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | How to make a change | Written |
+
+## Run it
+
+There is nothing to run yet. When the app is added, the install and start commands go here.
+
+To get ready:
+
+```sh
+git clone https://github.com/caribbean-impact-lab-dbj/jamaica-claude-community-caribbean-impact-lab.git
+cd jamaica-claude-community-caribbean-impact-lab
+cp .env.example .env   # add your keys; .env is never committed
+```
+
+## How we built it
+
+The team worked in this order on the day:
+
+1. Talked the problem through, recorded each session, and wrote a shared roadmap.
+2. Turned the roadmap into a product requirements document (PRD) and a technical spec.
+3. Built the prototype from the spec as a single page in Claude, and tested it on three sample files.
+4. Recorded the demo and gave a two-minute pitch.
+
+Claude reads uploaded documents into fields, writes the outcome letter in plain language, and drafts the coaching plan. A person makes every decision.
+
+The team's roadmap, PRD, technical spec, requirements matrix and design system are Claude pages shared with the team. Copies go in [docs](docs/README.md) once their authors export them.
+
+## What comes next
+
+1. Bring the prototype, the design tokens and the team's documents into this repo.
+2. Agree the stack. The team's write-up proposes Next.js and React with HeroUI on Tailwind, and Supabase for the database, sign-in and file storage.
+3. Build the app shell with the five roles.
+4. Move the scoring rules to tested server code that reads a settings table.
+5. Add Claude for document reading, letters and coaching plans, with a person deciding every outcome.
+6. Do the data protection work, then pilot with DBJ and a few lenders.
 
 ## Team
+
+ABT (Across Borders Team):
 
 | Name | Role | GitHub |
 |---|---|---|
@@ -71,24 +119,6 @@ The full build spec, with open decisions, is in [PR #8](https://github.com/carib
 | Vialey Richards | Hydrologist and data manager | |
 | Sybil Welsh | Senior project specialist | |
 | Jean Marc Marcelus | Data governance and taxonomy | |
-
-## Run it
-
-```sh
-git clone https://github.com/caribbean-impact-lab-dbj/jamaica-claude-community-caribbean-impact-lab.git
-cd jamaica-claude-community-caribbean-impact-lab
-cp .env.example .env   # add your API key; .env is never committed
-```
-
-_Install and start commands go here once the stack is picked._
-
-## Demo
-
-_Screenshots, a short video, or a link to the live version._
-
-## How we built it
-
-_The stack, how Claude is used, and what we'd do next with more time._
 
 ## License
 
