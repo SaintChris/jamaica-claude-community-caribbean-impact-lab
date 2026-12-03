@@ -1,5 +1,11 @@
 # DBJ Guarantee Triage: spec sheet
 
+> **Status:** written during the event, before the team's PRD was finished. Where the two differ, the PRD wins until this spec is updated. Known differences:
+>
+> - **Guarantee caps.** Section 7 takes its coverage values from the roadmap. The PRD gives DBJ's caps as the amount guaranteed, not the loan size: 80% up to J$30M for general loans, 90% up to J$10M for small loans, 80% up to J$5M for start-ups.
+> - **Scoring.** The PRD adds a viability metric: five measures, each green, amber or red, for a score out of 10. Section 5 here predates it.
+> - **Roles.** The prototype added a helper and a coach to the roles in section 2.
+
 Built from the team's build roadmap (revision 109, December 2, 2026). Untagged items come straight from the roadmap. Tags mark everything else:
 
 - **[Proposed]**: an addition not in the roadmap.
